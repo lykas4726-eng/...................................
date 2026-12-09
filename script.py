@@ -1,7 +1,5 @@
-#ультра база
 print("Hello World")
 
-#змінні
 word = "Hello World"
 print(word)
 solid_number = 1
@@ -19,10 +17,8 @@ my_dict = {1: 2, 2: 3}
 print(my_dict)
 my_set = {1, 2, 2, 3, 3, 3}
 print(my_set)
-#визначення типу
 print(type(my_set))
 
-#оператори
 a = 42
 b = 3.2
 print(a + b)
@@ -34,12 +30,3 @@ print(a / b)
 print(a // b)
 print(a % b)
 print(a ** b)
-
-''' 
-крутий коментарь
-а далі ввід даних 
-(від користувача)
-та оператори з текстом
-'''
-what_user_say = input("Введіть і воно повториться 3 рази: ")
-print(what_user_say * 3)
