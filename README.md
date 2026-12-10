@@ -1,128 +1,48 @@
-# Невбудовані бібліотеки:
-import requests
-import numpy as np
-import pandas as pd
-from colorama import Fore, init
-import pyfiglet
-from faker import Faker
-import emoji
-import qrcode
-from rich import print as rprint
-import pyjokes
+USERS = {
+    "ivan":   {"password": "1111", "name": "Іван Петренко",     "grades": [12, 10, 8, 11, 9, 7]},
+    "olena":  {"password": "2222", "name": "Олена Коваленко",   "grades": [5, 4, 6, 3, 8, 2, 7]},
+    "andrii": {"password": "3333", "name": "Андрій Шевченко",   "grades": [1, 2, 3, 4, 4, 3]},
+    "maria":  {"password": "4444", "name": "Марія Бондаренко",  "grades": [12, 12, 11, 10, 12]},
+    "oleh":   {"password": "5555", "name": "Олег Мельник",      "grades": [6, 5, 9, 4, 7, 10, 3]},
+}
 
-# Вбудовані бібліотеки:
-import math
-import random
-import datetime
-import os
-import statistics
-
-init(autoreset=True)
+MAX_ATTEMPTS = 3
 
 
-def requests_example():
-    print("\n1. requests")
-    response = requests.get("https://www.google.com")
-    print("Status code:", response.status_code)
+def login():
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        username = input("Логін: ").strip()
+        password = input("Пароль: ").strip()
+
+        user = USERS.get(username)
+        if user is not None and user["password"] == password:
+            return user
+
+        left = MAX_ATTEMPTS - attempt
+        if left > 0:
+            print(f"Невірний логін або пароль. Залишилось спроб: {left}\n")
+    return None
 
 
-def numpy_example():
-    print("\n2. numpy")
-    arr = np.array([1, 2, 3, 4, 5])
-    print(arr * 2)
+def show_grades(user):
+    grades = user["grades"]
+    satisfactory = sum(1 for g in grades if 5 <= g <= 12)
+    unsatisfactory = sum(1 for g in grades if 1 <= g <= 4)
 
-
-def pandas_example():
-    print("\n3. pandas")
-    df = pd.DataFrame({
-        "Ім'я": ["Іван", "Петро"],
-        "Вік": [18, 19]
-    })
-    print(df)
-
-
-def colorama_example():
-    print("\n4. colorama")
-    print(Fore.GREEN + "Зелений текст")
-
-
-def pyfiglet_example():
-    print("\n5. pyfiglet")
-    print(pyfiglet.figlet_format("LAB4"))
-
-
-def faker_example():
-    print("\n6. faker")
-    fake = Faker()
-    print("Випадкове ім'я:", fake.name())
-
-
-def emoji_example():
-    print("\n7. emoji")
-    print(emoji.emojize(":thumbs_up:"))
-
-
-def qrcode_example():
-    print("\n8. qrcode")
-    img = qrcode.make("Hello World")
-    img.save("qr.png")
-    print("QR-код збережено у файл qr.png")
-
-
-def rich_example():
-    print("\n9. rich")
-    rprint("[bold blue]Привіт від Rich![/bold blue]")
-
-
-def pyjokes_example():
-    print("\n10. pyjokes")
-    print(pyjokes.get_joke())
-
-
-def math_example():
-    print("\n11. math")
-    print("Корінь з 144 =", math.sqrt(144))
-
-
-def random_example():
-    print("\n12. random")
-    print("Випадкове число:", random.randint(1, 100))
-
-
-def datetime_example():
-    print("\n13. datetime")
-    print("Поточна дата:", datetime.datetime.now())
-
-
-def os_example():
-    print("\n14. os")
-    print("Поточна директорія:", os.getcwd())
-
-
-def statistics_example():
-    print("\n15. statistics")
-    nums = [5, 10, 15, 20]
-    print("Середнє значення:", statistics.mean(nums))
+    print(f"\nВітаємо, {user['name']}!")
+    print("Ваші оцінки:", ", ".join(map(str, grades)))
+    print(f"Задовільних оцінок (5–12): {satisfactory}")
+    print(f"Незадовільних оцінок (1–4): {unsatisfactory}")
 
 
 def main():
-    requests_example()
-    numpy_example()
-    pandas_example()
-    colorama_example()
-    pyfiglet_example()
-    faker_example()
-    emoji_example()
-    qrcode_example()
-    rich_example()
-    pyjokes_example()
-
-    math_example()
-    random_example()
-    datetime_example()
-    os_example()
-    statistics_example()
+    print("=== Електронний щоденник ===")
+    user = login()
+    if user is None:
+        print("Забагато невдалих спроб. Доступ заблоковано.")
+        return
+    show_grades(user)
 
 
-if name == "main":
+if __name__ == "main":
     main()
