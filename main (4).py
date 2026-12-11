@@ -7,7 +7,6 @@ UNSATISFACTORY = range(1, 5)
 
 
 def hash_password(password: str) -> str:
-    """Повертає SHA-256 хеш пароля (у відкритому вигляді паролі не зберігаємо)."""
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
