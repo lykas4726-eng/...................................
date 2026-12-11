@@ -1,47 +1,47 @@
-from colorama_text import color_text
-from dateutil_diff import date_diff
-from hash_text import sha256_hash
-from json_pack import to_json
-from markdown_html import md_to_html
-from math_circle import circle_area
-from matplotlib_chart import make_chart
-from numpy_stats import numpy_stats
-from os_path import file_info
-from pandas_summary import pandas_summary
-from pillow_image import make_image
-from psutil_info import system_info
-from random_pick import random_pick
-from tabulate_table import make_table
-from yaml_dump import to_yaml
+"""Лабораторна робота 7. Echo-бот для Telegram.
+
+Бот повторює (відправляє назад) будь-яке текстове повідомлення користувача.
+Токен зберігається у файлі .env і завантажується бібліотекою python-dotenv,
+тому в коді та в репозиторії його немає.
+
+Запуск:  python main.py
+"""
+import os
+import sys
+
+import telebot
+from dotenv import load_dotenv
 
 
-def main():
-    grades = [12, 10, 8, 5, 11, 7]
-    sales = [
-        {"city": "Київ", "sales": 120},
-        {"city": "Львів", "sales": 80},
-        {"city": "Київ", "sales": 60},
-        {"city": "Одеса", "sales": 95},
-    ]
+def get_token() -> str:
+    """Читає токен бота зі змінної оточення BOT_TOKEN (файл .env)."""
+    load_dotenv()  # підвантажує змінні з файлу .env у os.environ
+    token = os.getenv("BOT_TOKEN")
+    if not token:
+        sys.exit("Помилка: не знайдено BOT_TOKEN. Створіть файл .env за зразком .env.example")
+    return token
 
-    print("--- Сторонні бібліотеки ---")
-    print("1. numpy:", numpy_stats(grades))
-    print("2. pandas:\n", pandas_summary(sales).to_string(), sep="")
-    print("3. matplotlib (розмір графіка):", make_chart(grades))
-    print("4. pillow (розмір, піксель):", make_image("navy"))
-    print("5. colorama:", color_text("Зелений текст"))
-    print("6. tabulate:\n", make_table([["Іван", 19], ["Олена", 20]]), sep="")
-    print("7. pyyaml:\n", to_yaml({"user": "ivan", "grades": grades}), sep="")
-    print("8. dateutil:", date_diff("2026-09-01", "2026-12-10"))
-    print("9. markdown:", md_to_html("# Привіт\n**Жирний** текст"))
-    print("10. psutil:", system_info())
 
-    print("\n--- Вбудовані бібліотеки ---")
-    print("11. random:", random_pick(["Яблуко", "Груша", "Банан"]))
-    print("12. math (площа кола, r=5):", circle_area(5))
-    print("13. json:\n", to_json({"name": "Іван", "grades": grades}), sep="")
-    print("14. hashlib:", sha256_hash("hello"))
-    print("15. os:", file_info("lab4/report.pdf"))
+def create_bot() -> telebot.TeleBot:
+    """Створює бота та реєструє обробники повідомлень."""
+    bot = telebot.TeleBot(get_token())
+
+    @bot.message_handler(commands=["start", "help"])
+    def send_welcome(message):
+        bot.reply_to(message, "Привіт! Я echo-бот: напиши мені щось, і я повторю це.")
+
+    @bot.message_handler(func=lambda message: True, content_types=["text"])
+    def echo(message):
+        bot.send_message(message.chat.id, message.text)
+
+    return bot
+
+
+def main() -> None:
+    """Точка входу програми."""
+    bot = create_bot()
+    print("Бот запущено. Для зупинки натисніть Ctrl+C.")
+    bot.infinity_polling()
 
 
 if __name__ == "__main__":
