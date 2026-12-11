@@ -1,14 +1,9 @@
-"""Лабораторна робота 2. Консольна програма «Електронний щоденник».
-
-Після введення правильних логіна та пароля користувач бачить усі свої оцінки,
-а також кількість задовільних (5–12) та незадовільних (1–4) оцінок.
-"""
 import hashlib
 from getpass import getpass
 
 MAX_ATTEMPTS = 3
-SATISFACTORY = range(5, 13)   # 5..12
-UNSATISFACTORY = range(1, 5)  # 1..4
+SATISFACTORY = range(5, 13) 
+UNSATISFACTORY = range(1, 5) 
 
 
 def hash_password(password: str) -> str:
@@ -16,7 +11,7 @@ def hash_password(password: str) -> str:
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
-# Імітація бази даних: логін -> пароль (хеш) та список оцінок
+# Імітація бази даних
 USERS = {
     "ivan":   {"password": hash_password("1111"),   "name": "Іван Петренко",     "grades": [12, 10, 8, 5, 11, 7]},
     "olena":  {"password": hash_password("qwerty"), "name": "Олена Коваль",      "grades": [9, 9, 12, 4, 6, 10, 3]},
@@ -27,7 +22,6 @@ USERS = {
 
 
 def authenticate(login: str, password: str):
-    """Повертає дані користувача, якщо логін і пароль правильні, інакше None."""
     user = USERS.get(login)
     if user and user["password"] == hash_password(password):
         return user
@@ -35,7 +29,6 @@ def authenticate(login: str, password: str):
 
 
 def count_grades(grades: list):
-    """Повертає кількість задовільних (5–12) та незадовільних (1–4) оцінок."""
     good = sum(1 for g in grades if g in SATISFACTORY)
     bad = sum(1 for g in grades if g in UNSATISFACTORY)
     return good, bad
