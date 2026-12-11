@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 
 
 def get_token() -> str:
-    """Читає токен бота"""
     load_dotenv() 
     token = os.getenv("BOT_TOKEN")
     if not token:
@@ -29,7 +28,6 @@ def create_bot() -> telebot.TeleBot:
 
 
 def main() -> None:
-    """Точка входу програми."""
     bot = create_bot()
     print("Бот запущено. Для зупинки натисніть Ctrl+C.")
     bot.infinity_polling()
